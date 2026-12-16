@@ -9,6 +9,7 @@ backend/__pycache__/
 backend/hospitality_db
 backend/.env
 backend/media/
+backend/staticfiles/
 
 # Node / React / Vite
 frontend/node_modules/

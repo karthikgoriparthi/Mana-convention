@@ -1,0 +1,38 @@
+databases:
+  - name: mana-convention-db
+    databaseName: mana_convention
+    user: mana_convention_user
+    plan: free
+
+services:
+  - type: web
+    name: mana-convention-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2
+    healthCheckPath: /api/health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mana-convention-db
+          property: connectionString
+      - key: ALLOWED_HOSTS
+        value: localhost,127.0.0.1
+      - key: CORS_ALLOWED_ORIGINS
+        value: http://localhost:5173
+      - key: CORS_ALLOWED_ORIGIN_REGEXES
+        value: ^https://.*\.vercel\.app$
+      - key: DEFAULT_BUSINESS_BRAND
+        value: MANA
+      - key: DEFAULT_CURRENCY_SYMBOL
+        value: "₹"
+      - key: DEFAULT_CURRENCY_CODE
+        value: INR

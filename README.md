@@ -16,3 +16,30 @@ Full-stack business management, inquiry/booking, availability calendar, and paym
 
 ## Quick Setup
 See setup instructions in `backend/.env.example` and `frontend/.env.example`.
+
+## Deployment (Render + Vercel)
+
+### 1. Deploy Backend + PostgreSQL on Render
+1. In the [Render Dashboard](https://dashboard.render.com/), click **New +** -> **Blueprint** and connect `karthikgoriparthi/Mana-convention`.
+2. Render reads `render.yaml` and provisions:
+   - PostgreSQL database `mana-convention-db`
+   - Web service `mana-convention-api` (`rootDir: backend`, `buildCommand: bash build.sh`)
+3. Once deployed, copy your Render backend URL (e.g., `https://mana-convention-api.onrender.com`).
+4. Optional: Open the Render **Shell** for `mana-convention-api` and create an admin user (or load demo data):
+   ```bash
+   python manage.py createsuperuser
+   # or for demo data + superadmin:
+   python manage.py seed_initial_data --demo
+   ```
+
+### 2. Deploy Frontend on Vercel
+1. In the [Vercel Dashboard](https://vercel.com/new), import `karthikgoriparthi/Mana-convention`.
+2. Set **Root Directory** to `frontend` (Framework Preset: **Vite**).
+3. Add Environment Variables:
+   - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com/api`
+   - `VITE_MEDIA_BASE_URL=https://<your-render-service>.onrender.com`
+   - `VITE_APP_NAME=MANA`
+4. Click **Deploy**. (`frontend/vercel.json` configures SPA routing for React Router.)
+5. Optional hardening: After Vercel gives you your production URL, update `CORS_ALLOWED_ORIGINS` on Render to your exact `https://<your-app>.vercel.app` URL and remove the wildcard regex `CORS_ALLOWED_ORIGIN_REGEXES`.
+
+> **Note on media uploads:** Render's free tier uses an ephemeral filesystem, so files uploaded via `/media/` will not persist across restarts unless you attach a Render Persistent Disk or configure external object storage.
