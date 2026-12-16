@@ -1,9 +1,14 @@
 import axios from "axios";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api";
-const MEDIA_BASE_URL =
-  import.meta.env.VITE_MEDIA_BASE_URL || "http://127.0.0.1:8000";
+const rawApiBase = (
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api"
+).replace(/\/+$/, "");
+const API_BASE_URL = rawApiBase.endsWith("/api")
+  ? rawApiBase
+  : `${rawApiBase}/api`;
+const MEDIA_BASE_URL = (
+  import.meta.env.VITE_MEDIA_BASE_URL || API_BASE_URL.replace(/\/api$/, "")
+).replace(/\/+$/, "");
 
 const api = axios.create({
   baseURL: API_BASE_URL,

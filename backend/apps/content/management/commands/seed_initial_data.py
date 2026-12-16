@@ -17,6 +17,11 @@ class Command(BaseCommand):
             action="store_true",
             help="Also seed sample properties, halls, rooms, facilities, testimonials, and a demo admin user.",
         )
+        parser.add_argument(
+            "--if-no-users",
+            action="store_true",
+            help="Seed demo data and initial superadmin only when no users exist in the database.",
+        )
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -71,7 +76,10 @@ class Command(BaseCommand):
                 ],
             )
 
-        if not options["demo"]:
+        run_demo = options["demo"] or (
+            options["if_no_users"] and not User.objects.exists()
+        )
+        if not run_demo:
             self.stdout.write(
                 self.style.SUCCESS("Seeded core business categories and website content.")
             )

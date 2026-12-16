@@ -25,12 +25,10 @@ See setup instructions in `backend/.env.example` and `frontend/.env.example`.
    - PostgreSQL database `mana-convention-db`
    - Web service `mana-convention-api` (`rootDir: backend`, `buildCommand: bash build.sh`)
 3. Once deployed, copy your Render backend URL (e.g., `https://mana-convention-api.onrender.com`).
-4. Optional: Open the Render **Shell** for `mana-convention-api` and create an admin user (or load demo data):
-   ```bash
-   python manage.py createsuperuser
-   # or for demo data + superadmin:
-   python manage.py seed_initial_data --demo
-   ```
+4. On first deploy (when no users exist yet), `build.sh` automatically seeds initial data and creates a starter superadmin account:
+   - **Username:** `superadmin`
+   - **Password:** `Admin@12345`
+   *(Log in at `/admin/login` and change this password immediately via Settings.)*
 
 ### 2. Deploy Frontend on Vercel
 1. In the [Vercel Dashboard](https://vercel.com/new), import `karthikgoriparthi/Mana-convention`.
